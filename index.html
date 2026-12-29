@@ -275,6 +275,29 @@
       border-right: none;
     }
 
+    /* Baris TIDAK SAH di paling bawah tabel */
+    table.vote-table tbody tr.row-invalid {
+      background: #f8fafc;
+      border-top: 2px solid #94a3b8;
+    }
+
+    .invalid-badge {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 12px 18px;
+      border-radius: 10px;
+      background: #fee2e2;
+      border: 2px solid #dc2626;
+      color: #991b1b;
+      font-size: 1.2rem;
+      font-weight: 900;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+    }
+
     /* Kolom 1: No */
     .col-no {
       width: 72px;
@@ -317,7 +340,7 @@
       letter-spacing: 0.4px;
     }
 
-    /* Kolom 3: Tampilan Balok Hitung (Lebar diperkecil & warna berbeda per paslon) */
+    /* Kolom 3: Tampilan Balok Hitung */
     .col-balok {
       min-width: 340px;
       vertical-align: top !important;
@@ -351,7 +374,7 @@
       position: relative;
     }
 
-    /* Gaya 1: Balok Kotak (lebar dikurangi menjadi 8px) */
+    /* Gaya 1: Balok Kotak */
     .balok-item.mode-kotak {
       width: 8px;
       height: 26px;
@@ -362,7 +385,7 @@
       animation: popIn 0.18s ease-out;
     }
 
-    /* Gaya 2: Turus (4 tegak + 1 miring coret, lebar 3px) */
+    /* Gaya 2: Turus (4 tegak + 1 miring coret) */
     .balok-group.mode-turus {
       padding: 5px 8px;
       min-height: 36px;
@@ -860,6 +883,7 @@
         pairCount: 3,
         balokMode: "kotak", // 'kotak' | 'turus'
         soundEnabled: true,
+        invalidVotes: 0,
         candidates: [
           { id: 1, abbr: "PASLON 1 (AMANAH)", photo: makeDefaultPairPhoto(1), votes: 0, color: PASLON_COLORS[0] },
           { id: 2, abbr: "PASLON 2 (BERKAH)", photo: makeDefaultPairPhoto(2), votes: 0, color: PASLON_COLORS[1] },
@@ -876,6 +900,7 @@
         if (!raw) return createDefaultState();
         const parsed = JSON.parse(raw);
         const merged = { ...createDefaultState(), ...parsed };
+        merged.invalidVotes = Number(merged.invalidVotes) || 0;
         merged.candidates = (merged.candidates || []).map((c, idx) => ({
           ...c,
           color: c.color || PASLON_COLORS[idx % PASLON_COLORS.length]
@@ -995,6 +1020,7 @@
 
       let grandTotal = 0;
 
+      // Baris Pasangan Calon
       state.candidates.forEach((cand, idx) => {
         const palette = getPaslonPalette(cand, idx);
         const tr = document.createElement("tr");
@@ -1068,6 +1094,70 @@
         tbody.appendChild(tr);
       });
 
+      // Baris Paling Bawah: TIDAK SAH
+      const trInvalid = document.createElement("tr");
+      trInvalid.className = "row-invalid";
+      trInvalid.style.setProperty("--paslon-main", "#475569");
+      trInvalid.style.setProperty("--paslon-light", "#64748b");
+      trInvalid.style.setProperty("--paslon-dark", "#334155");
+
+      const tdInvNo = document.createElement("td");
+      tdInvNo.className = "col-no";
+      tdInvNo.style.color = "#dc2626";
+      tdInvNo.textContent = "✕";
+
+      const tdInvLabel = document.createElement("td");
+      tdInvLabel.className = "col-paslon";
+      tdInvLabel.innerHTML = `<div class="invalid-badge">TIDAK SAH</div>`;
+
+      const tdInvBalok = document.createElement("td");
+      tdInvBalok.className = "col-balok";
+      const invBalokContainer = document.createElement("div");
+      invBalokContainer.className = "balok-container";
+      invBalokContainer.appendChild(buildBalokElements(state.invalidVotes || 0, state.balokMode));
+      tdInvBalok.appendChild(invBalokContainer);
+
+      const renderedInvalidCount = invBalokContainer.querySelectorAll(".balok-item").length;
+      grandTotal += renderedInvalidCount;
+
+      const tdInvTotal = document.createElement("td");
+      tdInvTotal.className = "col-total";
+
+      const invTotalDiv = document.createElement("div");
+      invTotalDiv.className = "total-number";
+      invTotalDiv.style.color = "#991b1b";
+      invTotalDiv.textContent = renderedInvalidCount;
+
+      const invCtrlDiv = document.createElement("div");
+      invCtrlDiv.className = "updown-controls";
+
+      const btnInvUp = document.createElement("button");
+      btnInvUp.type = "button";
+      btnInvUp.className = "btn-vote btn-up";
+      btnInvUp.title = "Tambah 1 Suara Tidak Sah";
+      btnInvUp.textContent = "▲";
+      btnInvUp.addEventListener("click", () => changeInvalidVote(1));
+
+      const btnInvDown = document.createElement("button");
+      btnInvDown.type = "button";
+      btnInvDown.className = "btn-vote btn-down";
+      btnInvDown.title = "Kurangi 1 Suara Tidak Sah";
+      btnInvDown.textContent = "▼";
+      btnInvDown.addEventListener("click", () => changeInvalidVote(-1));
+
+      invCtrlDiv.appendChild(btnInvUp);
+      invCtrlDiv.appendChild(btnInvDown);
+
+      tdInvTotal.appendChild(invTotalDiv);
+      tdInvTotal.appendChild(invCtrlDiv);
+
+      trInvalid.appendChild(tdInvNo);
+      trInvalid.appendChild(tdInvLabel);
+      trInvalid.appendChild(tdInvBalok);
+      trInvalid.appendChild(tdInvTotal);
+
+      tbody.appendChild(trInvalid);
+
       document.getElementById("grandTotalVotes").textContent = grandTotal;
     }
 
@@ -1077,6 +1167,15 @@
       const next = cand.votes + delta;
       if (next < 0) return;
       cand.votes = next;
+      saveState();
+      playTone(delta > 0 ? "up" : "down");
+      renderCounterTab();
+    }
+
+    function changeInvalidVote(delta) {
+      const next = (state.invalidVotes || 0) + delta;
+      if (next < 0) return;
+      state.invalidVotes = next;
       saveState();
       playTone(delta > 0 ? "up" : "down");
       renderCounterTab();
@@ -1225,8 +1324,9 @@
     });
 
     function resetAllVotes() {
-      if (!confirm("Yakin ingin mengenolkan seluruh suara paslon?")) return;
+      if (!confirm("Yakin ingin mengenolkan seluruh suara paslon dan suara tidak sah?")) return;
       state.candidates.forEach((c) => (c.votes = 0));
+      state.invalidVotes = 0;
       saveState();
       renderCounterTab();
     }
