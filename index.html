@@ -34,7 +34,7 @@
       line-height: 1.4;
     }
 
-    /* Top Navigation Tabs */
+    /* Navigasi Atas */
     .topbar {
       background: #0f172a;
       color: #fff;
@@ -132,12 +132,6 @@
     }
     .btn-secondary:hover { background: #cbd5e1; }
 
-    .btn-warning {
-      background: var(--accent);
-      color: #fff;
-    }
-    .btn-warning:hover { filter: brightness(0.92); }
-
     .btn-danger {
       background: var(--danger);
       color: #fff;
@@ -155,8 +149,8 @@
     }
 
     .btn-sm {
-      padding: 5px 10px;
-      font-size: 0.8rem;
+      padding: 6px 11px;
+      font-size: 0.82rem;
     }
 
     .container {
@@ -189,7 +183,7 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
       padding-bottom: 20px;
       border-bottom: 2px dashed var(--border);
     }
@@ -226,69 +220,16 @@
       text-align: center;
     }
 
-    /* USB Control Status Bar */
-    .usb-bar {
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 16px;
-      margin-bottom: 18px;
+    /* Toolbar Ringan (Suara & Nolkan) - Tersembunyi saat Layar Penuh */
+    .quick-toolbar {
       display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-bottom: 14px;
       flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
     }
 
-    .usb-status-group {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 0.84rem;
-      font-weight: 600;
-      background: #e2e8f0;
-      color: #334155;
-    }
-
-    .status-pill.connected {
-      background: #dcfce7;
-      color: #166534;
-    }
-
-    .dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: #64748b;
-    }
-
-    .status-pill.connected .dot {
-      background: #16a34a;
-      box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.25);
-    }
-
-    .active-target-info {
-      font-size: 0.9rem;
-      color: var(--text);
-    }
-
-    .active-target-info strong {
-      color: var(--primary-dark);
-      background: var(--primary-light);
-      padding: 3px 10px;
-      border-radius: 6px;
-    }
-
-    /* Table 4 Kolom */
+    /* Tabel 4 Kolom */
     .table-wrap {
       overflow-x: auto;
       border-radius: 12px;
@@ -318,22 +259,10 @@
 
     table.vote-table tbody tr {
       border-bottom: 1px solid var(--border);
-      transition: background 0.15s;
-      cursor: pointer;
     }
 
     table.vote-table tbody tr:last-child {
       border-bottom: none;
-    }
-
-    table.vote-table tbody tr:hover {
-      background: #f8fafc;
-    }
-
-    table.vote-table tbody tr.selected-row {
-      background: #f0fdfa;
-      outline: 2px solid var(--primary);
-      outline-offset: -2px;
     }
 
     table.vote-table td {
@@ -352,22 +281,7 @@
       text-align: center;
       font-size: 1.75rem;
       font-weight: 800;
-      color: var(--primary-dark);
-    }
-
-    .selected-badge {
-      display: none;
-      margin-top: 4px;
-      font-size: 0.7rem;
-      background: var(--primary);
-      color: #fff;
-      padding: 2px 6px;
-      border-radius: 99px;
-      font-weight: 700;
-    }
-
-    tr.selected-row .selected-badge {
-      display: inline-block;
+      color: var(--paslon-dark, var(--primary-dark));
     }
 
     /* Kolom 2: Foto Pasangan & Singkatan */
@@ -388,22 +302,22 @@
       height: 110px;
       object-fit: cover;
       border-radius: 10px;
-      border: 2px solid var(--border);
+      border: 2px solid var(--paslon-main, var(--border));
       background: #f8fafc;
     }
 
     .paslon-abbr {
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       font-weight: 800;
-      color: var(--text);
-      background: #f1f5f9;
+      color: var(--paslon-dark, var(--text));
+      background: #f8fafc;
       padding: 4px 12px;
       border-radius: 8px;
-      border: 1px solid var(--border);
-      letter-spacing: 0.5px;
+      border: 1.5px solid var(--paslon-main, var(--border));
+      letter-spacing: 0.4px;
     }
 
-    /* Kolom 3: Tampilan Balok Hitung */
+    /* Kolom 3: Tampilan Balok Hitung (Lebar diperkecil & warna berbeda per paslon) */
     .col-balok {
       min-width: 340px;
       vertical-align: top !important;
@@ -413,7 +327,7 @@
       display: flex;
       flex-wrap: wrap;
       align-items: flex-start;
-      gap: 10px 14px;
+      gap: 8px 10px;
       min-height: 70px;
       padding: 6px;
     }
@@ -429,48 +343,48 @@
     .balok-group {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      padding: 5px 8px;
+      gap: 3px;
+      padding: 4px 6px;
       background: #f8fafc;
       border: 1px solid #e2e8f0;
-      border-radius: 8px;
+      border-radius: 7px;
       position: relative;
     }
 
-    /* Gaya 1: Balok Kotak */
+    /* Gaya 1: Balok Kotak (lebar dikurangi menjadi 8px) */
     .balok-item.mode-kotak {
-      width: 13px;
-      height: 28px;
-      border-radius: 3px;
-      background: linear-gradient(180deg, #14b8a6, #0f766e);
-      border: 1px solid #115e59;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+      width: 8px;
+      height: 26px;
+      border-radius: 2px;
+      background: linear-gradient(180deg, var(--paslon-light, #14b8a6), var(--paslon-main, #0f766e));
+      border: 1px solid var(--paslon-dark, #115e59);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.14);
       animation: popIn 0.18s ease-out;
     }
 
-    /* Gaya 2: Turus (4 tegak + 1 miring coret) */
+    /* Gaya 2: Turus (4 tegak + 1 miring coret, lebar 3px) */
     .balok-group.mode-turus {
-      padding: 6px 10px;
-      min-height: 40px;
-      gap: 5px;
+      padding: 5px 8px;
+      min-height: 36px;
+      gap: 4px;
     }
 
     .balok-item.mode-turus {
-      width: 4px;
-      height: 28px;
-      background: #0f766e;
+      width: 3px;
+      height: 26px;
+      background: var(--paslon-main, #0f766e);
       border-radius: 2px;
       animation: popIn 0.18s ease-out;
     }
 
     .balok-item.mode-turus:nth-child(5) {
       position: absolute;
-      left: 7px;
-      width: 34px;
-      height: 4px;
+      left: 5px;
+      width: 28px;
+      height: 3px;
       top: 50%;
       transform: translateY(-50%) rotate(-26deg);
-      background: var(--accent);
+      background: var(--paslon-dark, #115e59);
       box-shadow: 0 0 0 1px #fff;
     }
 
@@ -479,16 +393,16 @@
       to { transform: scale(1); opacity: 1; }
     }
 
-    /* Kolom 4: Total Mengikuti Jumlah Balok */
+    /* Kolom 4: Total Mengikuti Jumlah Balok + Button Up/Down */
     .col-total {
-      width: 165px;
+      width: 170px;
       text-align: center;
     }
 
     .total-number {
       font-size: 2.6rem;
       font-weight: 900;
-      color: var(--primary-dark);
+      color: var(--paslon-dark, var(--primary-dark));
       line-height: 1.1;
       margin-bottom: 10px;
     }
@@ -496,25 +410,30 @@
     .updown-controls {
       display: flex;
       justify-content: center;
-      gap: 8px;
+      gap: 10px;
     }
 
     .btn-vote {
-      width: 44px;
-      height: 40px;
+      width: 48px;
+      height: 42px;
       border: none;
-      border-radius: 8px;
-      font-size: 1.1rem;
+      border-radius: 9px;
+      font-size: 1.15rem;
       font-weight: 800;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       transition: transform 0.1s, filter 0.15s;
+      user-select: none;
+    }
+
+    .btn-vote:hover {
+      filter: brightness(1.06);
     }
 
     .btn-vote:active {
-      transform: scale(0.93);
+      transform: scale(0.92);
     }
 
     .btn-up {
@@ -529,18 +448,38 @@
       box-shadow: 0 2px 6px rgba(239, 68, 68, 0.25);
     }
 
+    /* Bagian Bawah: Total Suara Masuk dengan Kotak Angka Tersendiri */
     .summary-footer {
-      margin-top: 16px;
+      margin-top: 20px;
       display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
+      justify-content: flex-end;
       align-items: center;
-      gap: 12px;
-      padding: 12px 16px;
+      gap: 14px;
+      padding: 14px 18px;
       background: #f8fafc;
-      border-radius: 10px;
+      border-radius: 12px;
       border: 1px solid var(--border);
-      font-size: 0.95rem;
+    }
+
+    .summary-label {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .grand-total-box {
+      min-width: 110px;
+      padding: 8px 20px;
+      background: #ffffff;
+      border: 3px solid var(--primary);
+      border-radius: 10px;
+      text-align: center;
+      font-size: 1.85rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+      box-shadow: 0 2px 8px rgba(15, 118, 110, 0.12);
     }
 
     /* ==================== TAB PENGATURAN ==================== */
@@ -568,6 +507,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
     .form-group {
@@ -598,6 +539,22 @@
       box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.15);
     }
 
+    .color-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .color-picker {
+      width: 48px;
+      height: 36px;
+      padding: 2px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      cursor: pointer;
+    }
+
     .logo-preview-row {
       display: flex;
       align-items: center;
@@ -616,7 +573,7 @@
 
     .candidate-list-settings {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
       gap: 16px;
       margin-top: 16px;
     }
@@ -636,43 +593,12 @@
 
     .candidate-photo-preview {
       width: 100%;
-      height: 140px;
+      height: 145px;
       object-fit: cover;
       border-radius: 8px;
       border: 1px solid var(--border);
       background: #fff;
       margin-bottom: 8px;
-    }
-
-    .key-bind-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-top: 6px;
-    }
-
-    .key-pill {
-      flex: 1;
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 6px 10px;
-      font-family: monospace;
-      font-size: 0.85rem;
-      font-weight: 700;
-      text-align: center;
-    }
-
-    .recording-active {
-      background: #fef3c7 !important;
-      border-color: var(--accent) !important;
-      color: #92400e !important;
-      animation: pulse 0.9s infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.65; }
     }
 
     .hint {
@@ -681,60 +607,24 @@
       margin-top: 4px;
     }
 
-    /* Modal Kode Arduino */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.65);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 100;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal-box {
-      background: #fff;
-      border-radius: 14px;
-      max-width: 720px;
-      width: 100%;
-      max-height: 90vh;
-      overflow-y: auto;
-      padding: 22px;
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.3);
-    }
-
-    pre.code-box {
-      background: #0f172a;
-      color: #e2e8f0;
-      padding: 14px;
-      border-radius: 10px;
-      overflow-x: auto;
-      font-size: 0.82rem;
-      line-height: 1.5;
-      margin: 12px 0;
-    }
-
-    /* Fullscreen / Proyektor helper */
-    body.projector-mode .topbar {
+    /* Mode Layar Penuh / Proyektor */
+    body.projector-mode .topbar,
+    body.projector-mode .quick-toolbar {
       display: none;
     }
 
-    body.projector-mode .usb-bar .hide-on-projector {
-      display: none;
+    body.projector-mode .container {
+      margin-top: 12px;
+      padding-bottom: 20px;
     }
 
     .floating-exit-fs {
       display: none;
       position: fixed;
       bottom: 14px;
-      right: 14px;
+      left: 14px;
       z-index: 80;
-      opacity: 0.45;
+      opacity: 0.35;
     }
 
     .floating-exit-fs:hover {
@@ -765,7 +655,7 @@
     </nav>
 
     <div class="top-actions">
-      <button id="btnFullscreen" class="btn btn-outline-light btn-sm" title="Tampilan Proyektor">
+      <button id="btnFullscreen" class="btn btn-outline-light btn-sm" title="Tampilan Layar Penuh">
         🖥️ Layar Penuh
       </button>
     </div>
@@ -790,33 +680,14 @@
           <div id="displayMadrasah" class="madrasah-name">MADRASAH ALIYAH NEGERI</div>
         </div>
 
-        <!-- Bar Kontrol USB Up/Down -->
-        <div class="usb-bar">
-          <div class="usb-status-group">
-            <span id="usbHidStatus" class="status-pill connected">
-              <span class="dot"></span>
-              USB Keyboard/HID: Siap
-            </span>
-            <span id="usbSerialStatus" class="status-pill">
-              <span class="dot"></span>
-              USB Serial: Belum Terhubung
-            </span>
-            <span class="active-target-info">
-              Paslon Aktif (USB Up/Down): <strong id="activePaslonLabel">Paslon 1</strong>
-            </span>
-          </div>
-
-          <div class="usb-status-group hide-on-projector">
-            <button id="btnConnectSerial" class="btn btn-primary btn-sm">
-              🔌 Hubungkan USB Serial
-            </button>
-            <button id="btnSoundToggle" class="btn btn-secondary btn-sm">
-              🔊 Suara: ON
-            </button>
-            <button id="btnResetVotesQuick" class="btn btn-danger btn-sm">
-              🗑️ Nolkan Suara
-            </button>
-          </div>
+        <!-- Toolbar Kontrol Suara & Reset (Otomatis hilang saat Layar Penuh) -->
+        <div class="quick-toolbar">
+          <button id="btnSoundToggle" class="btn btn-secondary btn-sm">
+            🔊 Suara: ON
+          </button>
+          <button id="btnResetVotesQuick" class="btn btn-danger btn-sm">
+            🗑️ Nolkan Suara
+          </button>
         </div>
 
         <!-- Tabel 4 Kolom -->
@@ -827,7 +698,7 @@
                 <th style="width: 72px;">No</th>
                 <th style="width: 240px;">Foto Pasangan &amp; Singkatan Paslon</th>
                 <th>Tampilan Balok Hitung</th>
-                <th style="width: 165px;">Total</th>
+                <th style="width: 170px;">Total</th>
               </tr>
             </thead>
             <tbody id="voteTableBody">
@@ -836,16 +707,12 @@
           </table>
         </div>
 
-        <!-- Ringkasan Total Sah -->
+        <!-- Bagian Bawah: Total Suara Masuk dengan Kotak Angka Tersendiri -->
         <div class="summary-footer">
-          <div>
-            <strong>Petunjuk Tombol USB:</strong>
-            Klik baris paslon (atau tekan angka <code>1-9</code> / panah <code>← →</code>) untuk memilih paslon aktif, lalu tekan tombol USB <strong>UP</strong> (<code id="hintUpKey">ArrowUp</code>) untuk +1 suara atau <strong>DOWN</strong> (<code id="hintDownKey">ArrowDown</code>) untuk -1 suara.
-          </div>
-          <div>
-            Total Keseluruhan Suara Masuk: <strong id="grandTotalVotes" style="font-size: 1.25rem; color: var(--primary-dark);">0</strong>
-          </div>
+          <span class="summary-label">Total Suara Masuk</span>
+          <div id="grandTotalVotes" class="grand-total-box">0</div>
         </div>
+
       </div>
     </section>
 
@@ -877,6 +744,11 @@
               </div>
             </div>
           </div>
+        </div>
+
+        <!-- Pengaturan Jumlah Paslon & Tampilan Balok -->
+        <div class="card">
+          <div class="card-title">📊 Pengaturan Pasangan &amp; Balok Hitung</div>
 
           <div class="form-group">
             <label for="inputPairCount">Jumlah Pasangan Calon (2 - 10)</label>
@@ -890,68 +762,25 @@
               <option value="turus">Turus / Lidi (4 garis tegak + 1 miring per 5)</option>
             </select>
           </div>
-        </div>
 
-        <!-- Pengaturan Tombol Up/Down USB -->
-        <div class="card">
-          <div class="card-title">
-            <span>🎮 Pengaturan Tombol Up / Down USB</span>
-            <button id="btnShowArduino" class="btn btn-secondary btn-sm">Kode Arduino USB</button>
-          </div>
-
-          <div class="form-group">
-            <label for="inputUsbMode">Mode Kontrol USB Keyboard / HID</label>
-            <select id="inputUsbMode" class="form-control">
-              <option value="selected">1 Pasang Tombol USB (Up/Down untuk Paslon Aktif)</option>
-              <option value="per_candidate">Tombol USB Khusus per Paslon (Direct Up/Down)</option>
-            </select>
-            <div class="hint">
-              Gunakan opsi pertama jika Anda memakai 1 perangkat tombol Up/Down USB (atau presenter/numpad). Gunakan opsi kedua jika tiap paslon punya tombol USB sendiri.
-            </div>
-          </div>
-
-          <div id="globalUsbKeyBox">
-            <div class="form-group">
-              <label>Tombol USB UP (+1 Balok) — Paslon Aktif</label>
-              <div class="key-bind-row">
-                <div id="pillGlobalUp" class="key-pill">ArrowUp</div>
-                <button type="button" class="btn btn-warning btn-sm" onclick="startRecordKey('globalUp', this)">Rekam Tombol</button>
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label>Tombol USB DOWN (-1 Balok) — Paslon Aktif</label>
-              <div class="key-bind-row">
-                <div id="pillGlobalDown" class="key-pill">ArrowDown</div>
-                <button type="button" class="btn btn-warning btn-sm" onclick="startRecordKey('globalDown', this)">Rekam Tombol</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="form-group">
-            <label for="inputDebounce">Jeda Anti Double-Klik Tombol USB (ms)</label>
-            <input id="inputDebounce" type="number" min="0" max="2000" step="50" class="form-control" />
-            <div class="hint">Mencegah 1 kali tekan tombol mekanik terbaca 2 kali (rekomendasi: 150 - 250 ms).</div>
-          </div>
-
-          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top: 16px;">
-            <button id="btnConnectSerialSettings" class="btn btn-primary">
-              🔌 Hubungkan Modul USB Serial
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top: 20px;">
+            <button id="btnResetVotesSetting" class="btn btn-secondary">
+              🗑️ Nolkan Semua Suara
             </button>
             <button id="btnResetAll" class="btn btn-danger">
               ⚠️ Reset Pabrik
             </button>
           </div>
           <div class="hint" style="margin-top:8px;">
-            *Untuk Arduino USB Serial, pastikan Baud Rate <strong>9600</strong> dan kirim teks <code>UP</code> / <code>DOWN</code> atau <code>1:UP</code> / <code>1:DOWN</code>.
+            Semua perubahan tersimpan otomatis di browser Anda.
           </div>
         </div>
       </div>
 
-      <!-- Daftar Foto & Singkatan Paslon -->
+      <!-- Daftar Foto, Singkatan & Warna Paslon -->
       <div class="card" style="margin-top: 20px;">
         <div class="card-title">
-          <span>👥 Data Foto Pasangan &amp; Singkatan Paslon</span>
+          <span>👥 Data Foto Pasangan, Singkatan &amp; Warna Balok Paslon</span>
           <button id="btnSaveGoCounter" class="btn btn-primary btn-sm">💾 Simpan &amp; Lihat Penghitung</button>
         </div>
         <div id="candidateSettingsList" class="candidate-list-settings">
@@ -962,52 +791,39 @@
 
   </main>
 
-  <!-- Modal Panduan Arduino USB -->
-  <div id="arduinoModal" class="modal-backdrop">
-    <div class="modal-box">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-        <h3>Panduan &amp; Kode Tombol Up/Down USB (Arduino)</h3>
-        <button id="btnCloseArduino" class="btn btn-secondary btn-sm">✕ Tutup</button>
-      </div>
-      <p style="font-size:0.9rem; color:#334155;">
-        Jika Anda membuat kotak tombol fisik menggunakan <strong>Arduino Uno/Nano</strong> + 2 Push Button (Tombol UP ke Pin 2 &amp; GND, Tombol DOWN ke Pin 3 &amp; GND), unggah kode berikut ke Arduino, lalu hubungkan kabel USB ke laptop dan klik <strong>Hubungkan USB Serial</strong> di aplikasi ini:
-      </p>
-      <pre class="code-box">// Tombol UP/DOWN OSIS via USB Serial (Arduino Uno/Nano)
-const int BTN_UP = 2;
-const int BTN_DOWN = 3;
-
-bool lastUp = HIGH;
-bool lastDown = HIGH;
-
-void setup() {
-  Serial.begin(9600);
-  pinMode(BTN_UP, INPUT_PULLUP);
-  pinMode(BTN_DOWN, INPUT_PULLUP);
-}
-
-void loop() {
-  bool curUp = digitalRead(BTN_UP);
-  bool curDown = digitalRead(BTN_DOWN);
-
-  if (lastUp == HIGH && curUp == LOW) {
-    Serial.println("UP");
-    delay(200);
-  }
-  if (lastDown == HIGH && curDown == LOW) {
-    Serial.println("DOWN");
-    delay(200);
-  }
-
-  lastUp = curUp;
-  lastDown = curDown;
-}</pre>
-      <p style="font-size:0.85rem; color:#64748b;">
-        <strong>Tips Tanpa Arduino:</strong> Anda juga dapat langsung memakai <em>USB Numpad</em>, <em>USB Wireless Presenter</em>, <em>Keyboard Eksternal</em>, atau <em>USB Arcade Encoder</em> — colok ke port USB laptop lalu klik <strong>Rekam Tombol</strong> di tab Pengaturan.
-      </p>
-    </div>
-  </div>
-
   <script>
+    // ==================== PALET WARNA BERBEDA TIAP PASLON ====================
+    const PASLON_COLORS = [
+      "#0f766e", // 1. Hijau Teal
+      "#1d4ed8", // 2. Biru
+      "#d97706", // 3. Oranye Emas
+      "#7c3aed", // 4. Ungu
+      "#be123c", // 5. Merah Rose
+      "#15803d", // 6. Hijau Daun
+      "#0369a1", // 7. Biru Langit
+      "#be185d", // 8. Pink Magenta
+      "#4338ca", // 9. Indigo
+      "#a16207"  // 10. Kuning Cokelat
+    ];
+
+    function shadeColor(hex, percent) {
+      const clean = (hex || "#0f766e").replace("#", "");
+      const num = parseInt(clean.length === 3 ? clean.split("").map(c => c + c).join("") : clean, 16);
+      const r = Math.min(255, Math.max(0, (num >> 16) + Math.round(2.55 * percent)));
+      const g = Math.min(255, Math.max(0, ((num >> 8) & 0x00ff) + Math.round(2.55 * percent)));
+      const b = Math.min(255, Math.max(0, (num & 0x0000ff) + Math.round(2.55 * percent)));
+      return "#" + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1);
+    }
+
+    function getPaslonPalette(cand, idx) {
+      const main = cand.color || PASLON_COLORS[idx % PASLON_COLORS.length];
+      return {
+        main,
+        light: shadeColor(main, 18),
+        dark: shadeColor(main, -16)
+      };
+    }
+
     // ==================== DEFAULT SVG PLACEHOLDERS ====================
     const DEFAULT_LOGO = "data:image/svg+xml;utf8," + encodeURIComponent(`
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
@@ -1019,8 +835,7 @@ void loop() {
     `);
 
     function makeDefaultPairPhoto(num) {
-      const colors = ["#0f766e", "#0369a1", "#b45309", "#7c3aed", "#be123c", "#15803d"];
-      const bg = colors[(num - 1) % colors.length];
+      const bg = PASLON_COLORS[(num - 1) % PASLON_COLORS.length];
       return "data:image/svg+xml;utf8," + encodeURIComponent(`
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180">
           <rect width="240" height="180" fill="#f1f5f9"/>
@@ -1035,7 +850,7 @@ void loop() {
     }
 
     // ==================== STATE APLIKASI ====================
-    const STORAGE_KEY = "osis_madrasah_election_v1";
+    const STORAGE_KEY = "osis_madrasah_election_v2";
 
     function createDefaultState() {
       return {
@@ -1044,34 +859,28 @@ void loop() {
         logo: DEFAULT_LOGO,
         pairCount: 3,
         balokMode: "kotak", // 'kotak' | 'turus'
-        usbMode: "selected", // 'selected' | 'per_candidate'
-        globalUpKey: "ArrowUp",
-        globalDownKey: "ArrowDown",
-        debounceMs: 180,
         soundEnabled: true,
-        selectedIndex: 0,
         candidates: [
-          { id: 1, abbr: "PASLON 1 (AMANAH)", photo: makeDefaultPairPhoto(1), votes: 0, upKey: "KeyQ", downKey: "KeyA" },
-          { id: 2, abbr: "PASLON 2 (BERKAH)", photo: makeDefaultPairPhoto(2), votes: 0, upKey: "KeyW", downKey: "KeyS" },
-          { id: 3, abbr: "PASLON 3 (CERDAS)", photo: makeDefaultPairPhoto(3), votes: 0, upKey: "KeyE", downKey: "KeyD" }
+          { id: 1, abbr: "PASLON 1 (AMANAH)", photo: makeDefaultPairPhoto(1), votes: 0, color: PASLON_COLORS[0] },
+          { id: 2, abbr: "PASLON 2 (BERKAH)", photo: makeDefaultPairPhoto(2), votes: 0, color: PASLON_COLORS[1] },
+          { id: 3, abbr: "PASLON 3 (CERDAS)", photo: makeDefaultPairPhoto(3), votes: 0, color: PASLON_COLORS[2] }
         ]
       };
     }
 
     let state = loadState();
-    let recordingTarget = null; // null | 'globalUp' | 'globalDown' | { type: 'candUp'|'candDown', index }
-    let recordingBtnEl = null;
-    let lastKeyTime = 0;
-    let serialPort = null;
-    let serialReader = null;
 
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return createDefaultState();
         const parsed = JSON.parse(raw);
-        const def = createDefaultState();
-        return { ...def, ...parsed };
+        const merged = { ...createDefaultState(), ...parsed };
+        merged.candidates = (merged.candidates || []).map((c, idx) => ({
+          ...c,
+          color: c.color || PASLON_COLORS[idx % PASLON_COLORS.length]
+        }));
+        return merged;
       } catch (e) {
         return createDefaultState();
       }
@@ -1175,24 +984,11 @@ void loop() {
     }
 
     function renderCounterTab() {
-      // Header rata tengah
       document.getElementById("displayLogo").src = state.logo || DEFAULT_LOGO;
       document.getElementById("displayTitle").textContent = state.electionTitle || "PEMILIHAN OSIS";
       document.getElementById("displayMadrasah").textContent = state.madrasahName || "MADRASAH";
 
-      // Hint keys & status
-      document.getElementById("hintUpKey").textContent = state.globalUpKey;
-      document.getElementById("hintDownKey").textContent = state.globalDownKey;
       document.getElementById("btnSoundToggle").textContent = state.soundEnabled ? "🔊 Suara: ON" : "🔇 Suara: OFF";
-
-      if (state.selectedIndex >= state.candidates.length) {
-        state.selectedIndex = 0;
-      }
-
-      const activeCand = state.candidates[state.selectedIndex];
-      document.getElementById("activePaslonLabel").textContent = activeCand
-        ? `No. ${state.selectedIndex + 1} — ${activeCand.abbr}`
-        : "-";
 
       const tbody = document.getElementById("voteTableBody");
       tbody.innerHTML = "";
@@ -1200,20 +996,16 @@ void loop() {
       let grandTotal = 0;
 
       state.candidates.forEach((cand, idx) => {
+        const palette = getPaslonPalette(cand, idx);
         const tr = document.createElement("tr");
-        if (idx === state.selectedIndex) tr.classList.add("selected-row");
-
-        tr.addEventListener("click", (e) => {
-          if (e.target.closest("button")) return;
-          state.selectedIndex = idx;
-          saveState();
-          renderCounterTab();
-        });
+        tr.style.setProperty("--paslon-main", palette.main);
+        tr.style.setProperty("--paslon-light", palette.light);
+        tr.style.setProperty("--paslon-dark", palette.dark);
 
         // Kolom 1: No
         const tdNo = document.createElement("td");
         tdNo.className = "col-no";
-        tdNo.innerHTML = `<div>${idx + 1}</div><span class="selected-badge">AKTIF USB</span>`;
+        tdNo.textContent = idx + 1;
 
         // Kolom 2: Foto Pasangan & Singkatan Paslon
         const tdPaslon = document.createElement("td");
@@ -1233,11 +1025,11 @@ void loop() {
         balokContainer.appendChild(buildBalokElements(cand.votes, state.balokMode));
         tdBalok.appendChild(balokContainer);
 
-        // Hitung total langsung dari jumlah elemen balok yang dirender
+        // Total mengikuti jumlah balok yang tampil
         const renderedBlockCount = balokContainer.querySelectorAll(".balok-item").length;
         grandTotal += renderedBlockCount;
 
-        // Kolom 4: Total (mengikuti jumlah balok) + Tombol Up/Down
+        // Kolom 4: Total + Button Up / Down (klik mouse)
         const tdTotal = document.createElement("td");
         tdTotal.className = "col-total";
 
@@ -1251,14 +1043,14 @@ void loop() {
         const btnUp = document.createElement("button");
         btnUp.type = "button";
         btnUp.className = "btn-vote btn-up";
-        btnUp.title = "Tambah 1 Suara (Up)";
+        btnUp.title = "Tambah 1 Suara";
         btnUp.textContent = "▲";
         btnUp.addEventListener("click", () => changeVote(idx, 1));
 
         const btnDown = document.createElement("button");
         btnDown.type = "button";
         btnDown.className = "btn-vote btn-down";
-        btnDown.title = "Kurangi 1 Suara (Down)";
+        btnDown.title = "Kurangi 1 Suara";
         btnDown.textContent = "▼";
         btnDown.addEventListener("click", () => changeVote(idx, -1));
 
@@ -1285,7 +1077,6 @@ void loop() {
       const next = cand.votes + delta;
       if (next < 0) return;
       cand.votes = next;
-      state.selectedIndex = index;
       saveState();
       playTone(delta > 0 ? "up" : "down");
       renderCounterTab();
@@ -1298,15 +1089,12 @@ void loop() {
       document.getElementById("previewLogoSetting").src = state.logo || DEFAULT_LOGO;
       document.getElementById("inputPairCount").value = state.pairCount;
       document.getElementById("inputBalokMode").value = state.balokMode;
-      document.getElementById("inputUsbMode").value = state.usbMode;
-      document.getElementById("pillGlobalUp").textContent = state.globalUpKey;
-      document.getElementById("pillGlobalDown").textContent = state.globalDownKey;
-      document.getElementById("inputDebounce").value = state.debounceMs;
 
       const listEl = document.getElementById("candidateSettingsList");
       listEl.innerHTML = "";
 
       state.candidates.forEach((cand, idx) => {
+        const col = cand.color || PASLON_COLORS[idx % PASLON_COLORS.length];
         const card = document.createElement("div");
         card.className = "candidate-card-edit";
         card.innerHTML = `
@@ -1320,31 +1108,30 @@ void loop() {
             <label>Singkatan Paslon</label>
             <input type="text" class="form-control" value="${escapeHtml(cand.abbr)}" data-cand-abbr="${idx}" placeholder="Contoh: PASLON 1 / AMIN" />
           </div>
-          <div class="per-cand-keys" style="display:${state.usbMode === "per_candidate" ? "block" : "none"};">
-            <div class="form-group">
-              <label>Tombol USB UP (+1)</label>
-              <div class="key-bind-row">
-                <div class="key-pill" id="pillCandUp-${idx}">${cand.upKey || "-"}</div>
-                <button type="button" class="btn btn-warning btn-sm" onclick="startRecordKey({type:'candUp', index:${idx}}, this)">Rekam</button>
-              </div>
-            </div>
-            <div class="form-group" style="margin-bottom:0;">
-              <label>Tombol USB DOWN (-1)</label>
-              <div class="key-bind-row">
-                <div class="key-pill" id="pillCandDown-${idx}">${cand.downKey || "-"}</div>
-                <button type="button" class="btn btn-warning btn-sm" onclick="startRecordKey({type:'candDown', index:${idx}}, this)">Rekam</button>
-              </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label>Warna Balok Paslon</label>
+            <div class="color-row">
+              <input type="color" class="color-picker" value="${col}" data-cand-color="${idx}" />
+              <span style="font-size:0.85rem; color:var(--muted);">Klik kotak warna untuk mengubah</span>
             </div>
           </div>
         `;
         listEl.appendChild(card);
       });
 
-      // Bind inputs singkatan & foto paslon
       listEl.querySelectorAll("[data-cand-abbr]").forEach((inp) => {
         inp.addEventListener("input", (e) => {
           const i = Number(e.target.dataset.candAbbr);
           state.candidates[i].abbr = e.target.value;
+          saveState();
+          renderCounterTab();
+        });
+      });
+
+      listEl.querySelectorAll("[data-cand-color]").forEach((inp) => {
+        inp.addEventListener("input", (e) => {
+          const i = Number(e.target.dataset.candColor);
+          state.candidates[i].color = e.target.value;
           saveState();
           renderCounterTab();
         });
@@ -1367,8 +1154,6 @@ void loop() {
     function syncPairCount(newCount) {
       const count = Math.max(2, Math.min(10, Number(newCount) || 2));
       state.pairCount = count;
-      const defaultUpKeys = ["KeyQ", "KeyW", "KeyE", "KeyR", "KeyT", "KeyY", "KeyU", "KeyI", "KeyO", "KeyP"];
-      const defaultDnKeys = ["KeyA", "KeyS", "KeyD", "KeyF", "KeyG", "KeyH", "KeyJ", "KeyK", "KeyL", "Semicolon"];
 
       while (state.candidates.length < count) {
         const n = state.candidates.length + 1;
@@ -1377,213 +1162,18 @@ void loop() {
           abbr: `PASLON ${n}`,
           photo: makeDefaultPairPhoto(n),
           votes: 0,
-          upKey: defaultUpKeys[n - 1] || `F${n}`,
-          downKey: defaultDnKeys[n - 1] || `Digit${n}`
+          color: PASLON_COLORS[(n - 1) % PASLON_COLORS.length]
         });
       }
       if (state.candidates.length > count) {
         state.candidates = state.candidates.slice(0, count);
       }
-      if (state.selectedIndex >= count) state.selectedIndex = 0;
       saveState();
       renderSettingsTab();
       renderCounterTab();
-    }
-
-    // ==================== REKAM TOMBOL USB (HID / KEYBOARD) ====================
-    window.startRecordKey = function (target, btnEl) {
-      if (recordingBtnEl) {
-        recordingBtnEl.textContent = "Rekam Tombol";
-        recordingBtnEl.classList.remove("recording-active");
-      }
-      recordingTarget = target;
-      recordingBtnEl = btnEl;
-      btnEl.textContent = "Tekan Tombol USB...";
-      btnEl.classList.add("recording-active");
-    };
-
-    function finishRecordKey(code) {
-      if (!recordingTarget) return;
-      if (recordingTarget === "globalUp") {
-        state.globalUpKey = code;
-      } else if (recordingTarget === "globalDown") {
-        state.globalDownKey = code;
-      } else if (recordingTarget.type === "candUp") {
-        state.candidates[recordingTarget.index].upKey = code;
-      } else if (recordingTarget.type === "candDown") {
-        state.candidates[recordingTarget.index].downKey = code;
-      }
-
-      if (recordingBtnEl) {
-        recordingBtnEl.textContent = "Rekam";
-        recordingBtnEl.classList.remove("recording-active");
-      }
-      recordingTarget = null;
-      recordingBtnEl = null;
-      saveState();
-      renderSettingsTab();
-      renderCounterTab();
-    }
-
-    document.addEventListener("keydown", (e) => {
-      // Mode Rekam Tombol USB
-      if (recordingTarget) {
-        e.preventDefault();
-        if (e.code === "Escape") {
-          if (recordingBtnEl) {
-            recordingBtnEl.textContent = "Rekam";
-            recordingBtnEl.classList.remove("recording-active");
-          }
-          recordingTarget = null;
-          recordingBtnEl = null;
-          return;
-        }
-        finishRecordKey(e.code);
-        return;
-      }
-
-      // Abaikan shortcut saat mengetik di input/select
-      const tag = document.activeElement?.tagName;
-      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
-
-      // Hanya aktif di tab Penghitung Suara
-      if (!document.getElementById("tab-counter").classList.contains("active")) return;
-
-      const now = Date.now();
-      const code = e.code;
-
-      // Navigasi paslon aktif dengan angka 1-9 atau Panah Kiri/Kanan
-      if (code === "ArrowRight") {
-        e.preventDefault();
-        state.selectedIndex = (state.selectedIndex + 1) % state.candidates.length;
-        saveState();
-        renderCounterTab();
-        return;
-      }
-      if (code === "ArrowLeft") {
-        e.preventDefault();
-        state.selectedIndex = (state.selectedIndex - 1 + state.candidates.length) % state.candidates.length;
-        saveState();
-        renderCounterTab();
-        return;
-      }
-      if (/^(Digit|Numpad)[1-9]$/.test(code)) {
-        const idx = Number(code.slice(-1)) - 1;
-        if (idx < state.candidates.length) {
-          state.selectedIndex = idx;
-          saveState();
-          renderCounterTab();
-          return;
-        }
-      }
-
-      // Debounce tombol mekanik USB
-      if (now - lastKeyTime < Number(state.debounceMs || 0)) return;
-
-      if (state.usbMode === "selected") {
-        if (code === state.globalUpKey || code === "PageUp" || code === "NumpadAdd") {
-          e.preventDefault();
-          lastKeyTime = now;
-          changeVote(state.selectedIndex, 1);
-        } else if (code === state.globalDownKey || code === "PageDown" || code === "NumpadSubtract") {
-          e.preventDefault();
-          lastKeyTime = now;
-          changeVote(state.selectedIndex, -1);
-        }
-      } else {
-        for (let i = 0; i < state.candidates.length; i++) {
-          const c = state.candidates[i];
-          if (code === c.upKey) {
-            e.preventDefault();
-            lastKeyTime = now;
-            changeVote(i, 1);
-            break;
-          }
-          if (code === c.downKey) {
-            e.preventDefault();
-            lastKeyTime = now;
-            changeVote(i, -1);
-            break;
-          }
-        }
-      }
-    });
-
-    // ==================== KONEKSI USB SERIAL (WEB SERIAL API) ====================
-    async function connectUsbSerial() {
-      if (!("serial" in navigator)) {
-        alert("Browser Anda belum mendukung Web Serial API. Gunakan Google Chrome atau Microsoft Edge terbaru, atau gunakan mode USB Keyboard/HID.");
-        return;
-      }
-      try {
-        serialPort = await navigator.serial.requestPort();
-        await serialPort.open({ baudRate: 9600 });
-
-        const pill = document.getElementById("usbSerialStatus");
-        pill.classList.add("connected");
-        pill.innerHTML = `<span class="dot"></span>USB Serial: Terhubung`;
-
-        readSerialLoop();
-      } catch (err) {
-        if (err.name !== "NotFoundError") {
-          alert("Gagal menghubungkan USB Serial: " + err.message);
-        }
-      }
-    }
-
-    async function readSerialLoop() {
-      const decoder = new TextDecoderStream();
-      serialPort.readable.pipeTo(decoder.writable);
-      serialReader = decoder.readable.getReader();
-      let buffer = "";
-
-      try {
-        while (true) {
-          const { value, done } = await serialReader.read();
-          if (done) break;
-          if (value) {
-            buffer += value;
-            const lines = buffer.split(/\r?\n/);
-            buffer = lines.pop();
-            lines.forEach((line) => handleSerialCommand(line.trim().toUpperCase()));
-          }
-        }
-      } catch (err) {
-        console.error("Serial error:", err);
-      } finally {
-        const pill = document.getElementById("usbSerialStatus");
-        pill.classList.remove("connected");
-        pill.innerHTML = `<span class="dot"></span>USB Serial: Terputus`;
-      }
-    }
-
-    function handleSerialCommand(cmd) {
-      if (!cmd) return;
-      const now = Date.now();
-      if (now - lastKeyTime < Number(state.debounceMs || 0)) return;
-      lastKeyTime = now;
-
-      // Format global: "UP" / "DOWN" / "+" / "-"
-      if (cmd === "UP" || cmd === "+") {
-        changeVote(state.selectedIndex, 1);
-        return;
-      }
-      if (cmd === "DOWN" || cmd === "-") {
-        changeVote(state.selectedIndex, -1);
-        return;
-      }
-
-      // Format spesifik paslon: "1:UP", "2:DOWN", "1+", "2-"
-      const match = cmd.match(/^(\d+)\s*[:\- ]?\s*(UP|DOWN|\+|\-)$/);
-      if (match) {
-        const idx = Number(match[1]) - 1;
-        const dir = (match[2] === "UP" || match[2] === "+") ? 1 : -1;
-        changeVote(idx, dir);
-      }
     }
 
     // ==================== EVENT LISTENERS UI ====================
-    // Switching Tab
     document.querySelectorAll(".tab-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
@@ -1597,7 +1187,6 @@ void loop() {
       document.querySelector('.tab-btn[data-tab="counter"]').click();
     });
 
-    // Inputs Pengaturan
     document.getElementById("inputMadrasahName").addEventListener("input", (e) => {
       state.madrasahName = e.target.value;
       saveState();
@@ -1629,29 +1218,21 @@ void loop() {
       renderCounterTab();
     });
 
-    document.getElementById("inputUsbMode").addEventListener("change", (e) => {
-      state.usbMode = e.target.value;
-      saveState();
-      renderSettingsTab();
-    });
-
-    document.getElementById("inputDebounce").addEventListener("change", (e) => {
-      state.debounceMs = Math.max(0, Number(e.target.value) || 0);
-      saveState();
-    });
-
     document.getElementById("btnSoundToggle").addEventListener("click", () => {
       state.soundEnabled = !state.soundEnabled;
       saveState();
       renderCounterTab();
     });
 
-    document.getElementById("btnResetVotesQuick").addEventListener("click", () => {
+    function resetAllVotes() {
       if (!confirm("Yakin ingin mengenolkan seluruh suara paslon?")) return;
       state.candidates.forEach((c) => (c.votes = 0));
       saveState();
       renderCounterTab();
-    });
+    }
+
+    document.getElementById("btnResetVotesQuick").addEventListener("click", resetAllVotes);
+    document.getElementById("btnResetVotesSetting").addEventListener("click", resetAllVotes);
 
     document.getElementById("btnResetAll").addEventListener("click", () => {
       if (!confirm("Reset semua pengaturan, foto, dan suara ke awal?")) return;
@@ -1660,9 +1241,6 @@ void loop() {
       renderSettingsTab();
       renderCounterTab();
     });
-
-    document.getElementById("btnConnectSerial").addEventListener("click", connectUsbSerial);
-    document.getElementById("btnConnectSerialSettings").addEventListener("click", connectUsbSerial);
 
     // Layar Penuh / Mode Proyektor
     function toggleProjectorMode(enable) {
@@ -1687,14 +1265,6 @@ void loop() {
       if (!document.fullscreenElement) {
         document.body.classList.remove("projector-mode");
       }
-    });
-
-    // Modal Arduino
-    document.getElementById("btnShowArduino").addEventListener("click", () => {
-      document.getElementById("arduinoModal").classList.add("open");
-    });
-    document.getElementById("btnCloseArduino").addEventListener("click", () => {
-      document.getElementById("arduinoModal").classList.remove("open");
     });
 
     function escapeHtml(str) {
