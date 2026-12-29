@@ -630,15 +630,52 @@
       margin-top: 4px;
     }
 
-    /* Mode Layar Penuh / Proyektor */
+    /* ==================== MODE LAYAR PENUH (HIDE SCROLLBAR) ==================== */
+    html.projector-mode,
+    html.projector-mode body,
+    html:fullscreen,
+    html:fullscreen body,
+    body.projector-mode,
+    body.projector-mode .table-wrap {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    html.projector-mode::-webkit-scrollbar,
+    html.projector-mode body::-webkit-scrollbar,
+    html:fullscreen::-webkit-scrollbar,
+    html:fullscreen body::-webkit-scrollbar,
+    body.projector-mode::-webkit-scrollbar,
+    body.projector-mode .table-wrap::-webkit-scrollbar {
+      display: none;
+      width: 0;
+      height: 0;
+    }
+
     body.projector-mode .topbar,
     body.projector-mode .quick-toolbar {
       display: none;
     }
 
     body.projector-mode .container {
-      margin-top: 12px;
-      padding-bottom: 20px;
+      max-width: 100%;
+      margin: 0 auto;
+      padding: 12px 18px 24px;
+    }
+
+    body.projector-mode .counter-sheet {
+      padding: 18px 22px;
+    }
+
+    body.projector-mode .election-header {
+      margin-bottom: 14px;
+      padding-bottom: 14px;
+      gap: 4px;
+    }
+
+    body.projector-mode .madrasah-logo-wrap {
+      width: 82px;
+      height: 82px;
     }
 
     .floating-exit-fs {
@@ -1342,8 +1379,9 @@
       renderCounterTab();
     });
 
-    // Layar Penuh / Mode Proyektor
+    // Layar Penuh / Mode Proyektor (Hide Scrollbar + Mouse Only)
     function toggleProjectorMode(enable) {
+      document.documentElement.classList.toggle("projector-mode", enable);
       document.body.classList.toggle("projector-mode", enable);
       if (enable && document.documentElement.requestFullscreen) {
         document.documentElement.requestFullscreen().catch(() => {});
@@ -1363,6 +1401,7 @@
 
     document.addEventListener("fullscreenchange", () => {
       if (!document.fullscreenElement) {
+        document.documentElement.classList.remove("projector-mode");
         document.body.classList.remove("projector-mode");
       }
     });
